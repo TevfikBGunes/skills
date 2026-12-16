@@ -1,10 +1,46 @@
 # Plan-Driven Delivery Templates
 
-Use these English templates when scaffolding a new `.plans/NNN-<kebab-slug>/` folder.
+Use these English templates when scaffolding `.plans/MASTER_PLAN.md`, a new `.plans/NNN-<kebab-slug>/` sub-plan, or a `.plans/reports/YYYY-MM-DD-<topic>.md` report.
 
 ---
 
-## `plan.md`
+## `.plans/MASTER_PLAN.md`
+
+```markdown
+# <Project Name> — Master Plan
+
+## Overview
+
+| Field | Value |
+| :--- | :--- |
+| **Repository** | `<org/repo>` |
+| **Status** | `Active` |
+| **Last Updated** | `YYYY-MM-DD` |
+| **Primary Architecture** | `<e.g. Rust Cargo Workspace (core + cli + tui -> v2 GPUI)>` |
+
+## 1. Vision & Scope
+
+<High-level goals, target platforms, and product boundaries.>
+
+## 2. Architecture Invariants
+
+- <Cross-cutting rules that apply to every sub-plan.>
+
+## 3. Sub-Plan Index
+
+| ID | Sub-Plan | Phase | Status | Depends On |
+| :--- | :--- | :--- | :--- | :--- |
+| `001` | [001-<slug>](001-<slug>/plan.md) | Phase 1 | `Draft` | - |
+| `002` | [002-<slug>](002-<slug>/plan.md) | Phase 1 | `Draft` | `001` |
+
+## 4. Reports & Spikes
+
+- Link dated audits or benchmarks stored in `.plans/reports/YYYY-MM-DD-<topic>.md`.
+```
+
+---
+
+## `plan.md` (Sub-Plan)
 
 ```markdown
 # NNN - <Short Plan Title>
@@ -14,10 +50,12 @@ Use these English templates when scaffolding a new `.plans/NNN-<kebab-slug>/` fo
 | Field | Value |
 | :--- | :--- |
 | **Status** | `Draft` *(Draft / In Progress / Blocked / Completed)* |
+| **Master Plan** | [MASTER_PLAN.md](../MASTER_PLAN.md) |
 | **Phase / Slice** | `<e.g. Phase 1 - Sprint 1>` |
 | **Started** | `YYYY-MM-DD` |
 | **Branch** | `<e.g. feat/setup-and-update>` |
-| **Related Plans / ADRs** | `<e.g. None / 001 / ADR-001>` |
+| **Depends On** | `<e.g. None / 001>` |
+| **Related ADRs / Reports** | `<e.g. None / ../reports/YYYY-MM-DD-topic.md>` |
 
 ## 1. Objective
 
@@ -56,8 +94,10 @@ Use these English templates when scaffolding a new `.plans/NNN-<kebab-slug>/` fo
 
 ## Draft Phase
 
-- Plan created to cover <short summary>.
-- Open decisions resolved before coding: <list key decisions or "None">.
+- Plan created as `Draft` to cover <short summary>.
+- Open decisions to confirm before moving to `In Progress`:
+  - <Decision 1>
+- No production code modified while in `Draft`.
 
 ## YYYY-MM-DD
 
@@ -99,10 +139,30 @@ Use these English templates when scaffolding a new `.plans/NNN-<kebab-slug>/` fo
 
 ---
 
-## `decisions-adr.md` *(Optional)*
+## `.plans/reports/YYYY-MM-DD-<topic>.md` *(Optional)*
 
 ```markdown
-# NNN - Architecture Decision Records
+# Report: <Topic>
+
+- **Date:** `YYYY-MM-DD`
+- **Related Plan:** `<MASTER_PLAN / 001>`
+- **Scope:** <What was measured, audited, or researched.>
+
+## Findings
+
+- <Observed metric, benchmark, or audit finding.>
+
+## Recommendations
+
+- <Actionable input feeding into `plan.md` or `decisions-adr.md`.>
+```
+
+---
+
+## `decisions-adr.md` *(Project-Wide `.plans/decisions-adr.md` or Sub-Plan `.plans/NNN-<slug>/decisions-adr.md`)*
+
+```markdown
+# <Project or NNN> - Architecture Decision Records
 
 ## ADR-001: <Decision Title>
 
