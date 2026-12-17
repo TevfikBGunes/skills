@@ -26,10 +26,10 @@
 
 ## Testing
 
-- Run `pnpm build && pnpm test` on feature branches before opening a PR
+- Run the repository's build and test suite (e.g. `pnpm build && pnpm test`) on feature branches before opening a PR
 - Run tests on release/hotfix branches before merging to `main`
-- Fix failing tests (or update snapshots intentionally) before merging
-- Don't merge to `develop` or `main` with failing E2E tests
+- Fix failing tests before merging
+- Don't merge to `develop` or `main` with failing tests
 
 ## Releases
 

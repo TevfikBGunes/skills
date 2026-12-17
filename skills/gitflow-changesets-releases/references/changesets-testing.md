@@ -6,9 +6,7 @@ Changeset workflow (create, format, version) and when/how to run tests.
 
 ### Method 1: Manual Creation (Recommended)
 
-Create the changeset file directly for better control and reliability:
-
-If the interactive prompt hangs or you prefer manual control, create the changeset file directly:
+Create the changeset file directly for better control and reliability (and to avoid interactive prompt hangs):
 
 1. Create a new file in `.changeset/` with a descriptive kebab-case name:
    ```bash
@@ -78,13 +76,11 @@ Add dark mode toggle with system preference detection
 "my-app": patch
 ---
 
-Optimize header and hero responsive design for better mobile experience
+Improve request retry handling and error diagnostics
 
-- Reduce header height across all breakpoints for improved viewport usage
-- Add min-[375px] breakpoint for smoother logo scaling on small devices
-- Optimize spacing and gaps for better visual hierarchy
-- Improve navigation link readability with font-medium styling
-- Adjust hero section margins for better mobile layout flow
+- Retry transient 502/503 responses with exponential backoff
+- Include request correlation ID in structured error logs
+- Add timeout guard to prevent hanging client requests
 ```
 
 ### Tips
@@ -124,21 +120,17 @@ Shows which packages have pending changesets.
 
 ### How to Run Tests
 
+Run the repository's configured build, lint, and test commands (for example, in a Node/pnpm repository):
+
 ```bash
 pnpm build
 pnpm test
 ```
 
-Build is required so Playwright runs against the built site. Tests: Playwright E2E and responsive/visual snapshots from `src/test/` (uses `preview` server).
-
-### Where Tests Live
-
-- Test files: `src/test/` (e.g. `index.spec.ts`, `responsive.spec.ts`)
-- Snapshots: `src/test/__snapshots__/`
-- Config: `playwright.config.ts` (testDir: `./src/test`, webServer: `pnpm run preview`)
+Adjust the commands to match your package manager (`npm`, `yarn`, `pnpm`, `bun`) and test suite (unit, integration, or E2E tests as configured in the repository).
 
 ### If Tests Fail
 
-1. Fix the code or update snapshots if the change is intentional.
-2. Re-run `pnpm build && pnpm test` until green.
+1. Fix the code or update test expectations if the behavior change is intentional.
+2. Re-run the full build and test suite until green.
 3. Commit fixes before creating/committing the changeset or merging.

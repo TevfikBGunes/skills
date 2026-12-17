@@ -70,11 +70,11 @@ Fix mobile menu button click handler for iOS devices
 "my-app": patch
 ---
 
-Optimize header and hero responsive design for better mobile experience
+Improve request retry handling and error diagnostics
 
-- Reduce header height across all breakpoints
-- Add min-[375px] breakpoint for smoother logo scaling
-- Improve navigation link readability with font-medium styling
+- Retry transient 502/503 responses with exponential backoff
+- Include request correlation ID in structured error logs
+- Add timeout guard to prevent hanging client requests
 ```
 
 **Minor (New feature):**

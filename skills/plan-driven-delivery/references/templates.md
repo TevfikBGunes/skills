@@ -1,10 +1,10 @@
 # Plan-Driven Delivery Templates
 
-Use these English templates when scaffolding `.plans/MASTER_PLAN.md`, a new `.plans/NNN-<kebab-slug>/` sub-plan, or a `.plans/reports/YYYY-MM-DD-<topic>.md` report.
+Use these English templates when scaffolding `.plans/MASTER-PLAN.md`, `.plans/RELEASE-TRACKER.md`, a new `.plans/NNN-<kebab-slug>/` sub-plan, or a `.plans/reports/YYYY-MM-DD-<topic>.md` report. Always use hyphens (`-`) instead of underscores (`_`) in filenames.
 
 ---
 
-## `.plans/MASTER_PLAN.md`
+## `.plans/MASTER-PLAN.md`
 
 ```markdown
 # <Project Name> — Master Plan
@@ -50,7 +50,7 @@ Use these English templates when scaffolding `.plans/MASTER_PLAN.md`, a new `.pl
 | Field | Value |
 | :--- | :--- |
 | **Status** | `Draft` *(Draft / In Progress / Blocked / Completed)* |
-| **Master Plan** | [MASTER_PLAN.md](../MASTER_PLAN.md) |
+| **Master Plan** | [MASTER-PLAN.md](../MASTER-PLAN.md) |
 | **Phase / Slice** | `<e.g. Phase 1 - Sprint 1>` |
 | **Started** | `YYYY-MM-DD` |
 | **Branch** | `<e.g. feat/setup-and-update>` |
@@ -145,7 +145,7 @@ Use these English templates when scaffolding `.plans/MASTER_PLAN.md`, a new `.pl
 # Report: <Topic>
 
 - **Date:** `YYYY-MM-DD`
-- **Related Plan:** `<MASTER_PLAN / 001>`
+- **Related Plan:** `<MASTER-PLAN / 001>`
 - **Scope:** <What was measured, audited, or researched.>
 
 ## Findings
@@ -171,4 +171,68 @@ Use these English templates when scaffolding `.plans/MASTER_PLAN.md`, a new `.pl
 - **Context:** <Why this decision is needed.>
 - **Decision:** <What was chosen.>
 - **Consequences:** <Trade-offs, benefits, and follow-up obligations.>
+```
+
+---
+
+## `.plans/RELEASE-TRACKER.md` *(Optional — Multi-Environment Projects)*
+
+```markdown
+# <Project Name> — Environment & Release Tracker
+
+> **Last Updated:** `YYYY-MM-DD`
+> **Active Branch / Commit References:**
+> - `<repo-or-component>` — `develop`: `<short-sha>` | `staging`: `<short-sha>` | `main` (Prod): `<short-sha>`
+
+---
+
+## 1. Environment Status Matrix
+
+> **Legend:** `✅` Live & verified · `⏳` Pending · `🚫` Blocked · `—` N/A
+
+### 1.1. `<Component / Repository Name>`
+
+| Plan | Branch / Topic | Ticket / PR | `develop` | `staging` | `main` (Prod) | DB / SQL | Config / Infra | Summary |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `001` | `feat/<slug>` | `#123` | ✅ | ✅ | ⏳ | ⏳ *(1 script)* | ⏳ *(<setting>)* | <Concise outcome> |
+| `—` | `fix/<slug>` | `#124` | ✅ | ✅ | ✅ | — | — | <Concise outcome> |
+
+---
+
+## 2. Promotion Queues
+
+### 2.1. `develop` → `staging`
+
+- **Pre-Flight Prerequisites:**
+  - [ ] DB/SQL migrations applied (`<path-to-idempotent-sql>`).
+  - [ ] Config / environment variables / reverse-proxy rules verified (no secret values logged here).
+  - [ ] CI build & automated tests green (`<build-id-or-link>`).
+- **Post-Deploy Verification:**
+  - [ ] Health endpoint verified (`GET /healthz` → `200 OK`).
+  - [ ] Key smoke / runtime / device acceptance checks passed.
+
+### 2.2. `staging` → `production`
+
+- **Pre-Flight Prerequisites:**
+  - [ ] All staging acceptance gates signed off.
+  - [ ] Production DB backup / idempotent migration script ready.
+  - [ ] Change window / release approval confirmed.
+- **Post-Deploy Verification:**
+  - [ ] Production health & critical path smoke tests passed.
+  - [ ] Error monitoring / logs clean after rollout.
+
+---
+
+## 3. Release History & Verification Log
+
+| Date | Environment | Release / Build | Commit(s) | Plans Included | Verification Evidence | Rollback Ref |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `YYYY-MM-DD` | `staging` | `v0.2.0 / #1042` | `<sha>` | `001`, `002` | `GET /healthz` 200; smoke pass | `<prev-sha>` |
+
+---
+
+## 4. Rollback & Recovery Notes
+
+- **Application rollback:** Redeploy previous verified artifact (`<prev-build>`) or revert to `<prev-sha>`.
+- **Database rollback:** <Backward-compatible schema note or compensating script reference.>
 ```

@@ -57,7 +57,7 @@ git push -u origin develop
 ## Step 6: Commit Changesets Setup
 
 ```bash
-git add .changeset package.json pnpm-lock.yaml
+git add .changeset package.json pnpm-lock.yaml  # or your package manager's lockfile
 git commit -m "chore: add changesets for version management"
 git push origin develop
 ```

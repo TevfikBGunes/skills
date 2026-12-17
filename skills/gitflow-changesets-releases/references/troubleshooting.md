@@ -82,5 +82,5 @@ git commit -m "fix: resolve merge conflicts"
 git tag -d v1.1.0
 git push origin :refs/tags/v1.1.0
 git tag -a v1.1.0 -m "Release v1.1.0"
-git push origin vX.Y.Z
+git push origin v1.1.0
 ```

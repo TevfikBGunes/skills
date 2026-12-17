@@ -64,7 +64,7 @@ git checkout main
 git pull origin main
 git merge --no-ff release/v1.1.0 -m "Merge release/v1.1.0 into main"
 git tag -a v1.1.0 -m "Release v1.1.0"
-git push origin main vX.Y.Z
+git push origin main v1.1.0
 ```
 
 ## Step 9: Back-Merge to Develop

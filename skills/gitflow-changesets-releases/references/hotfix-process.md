@@ -70,7 +70,7 @@ Fix any failures before merging to `main`.
 git checkout main
 git merge --no-ff hotfix/critical-bug -m "Merge hotfix/critical-bug into main"
 git tag -a v1.1.1 -m "Hotfix v1.1.1"
-git push origin main vX.Y.Z
+git push origin main v1.1.1
 ```
 
 ## Step 7: Back-Merge to Develop
