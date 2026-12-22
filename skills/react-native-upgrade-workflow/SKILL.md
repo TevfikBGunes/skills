@@ -174,8 +174,23 @@ Always upgrade Node.js **before** package updates so native addons (`sharp`,
 
 1. Update Ruby gems conservatively:
    `bundle update --conservative fastlane cocoapods` and verify versions.
-2. Re-run `pnpm audit` and review `trustPolicyExclude` for entries that can be
-   removed.
+2. **Refresh lockfile & triage remaining `pnpm audit` findings:**
+   - Before adding permanent `overrides` to `pnpm-workspace.yaml`, regenerate
+     `pnpm-lock.yaml` cleanly under active supply-chain policies to pull
+     patched same-major transitive versions:
+     ```bash
+     rm -f pnpm-lock.yaml && pnpm install
+     ```
+     *(Prefer `rm -f pnpm-lock.yaml && pnpm install` over `pnpm clean --lockfile`
+     on macOS external volumes where `node_modules/.pnpm` removal can fail with
+     `Directory not empty`.)*
+   - Re-check `trustPolicyExclude` and remove entries that are no longer
+     needed after the lockfile refresh (verify with `pnpm install --frozen-lockfile`).
+   - For remaining advisories, inspect `pnpm audit --prod --json` to separate
+     mobile runtime packages from dev/build-time CLI tools. Do not force risky
+     major-version `overrides`; instead identify the exact pinning upstream
+     package for tracking/contribution (or document unreachable build-time
+     GHSAs in `auditConfig.ignoreGhsas` if CI requires zero findings).
 3. If the repo uses Changesets, add a manual `.changeset/<name>.md` and verify
    with `pnpm exec changeset status --since=develop` (do not hand-edit
    `CHANGELOG.md`).
