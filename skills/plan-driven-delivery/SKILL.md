@@ -22,6 +22,7 @@ All plan documents, headings, reports, and status notes MUST be written in **Eng
    ├── RELEASE-TRACKER.md                # Optional environment rollout & release matrix (for multi-environment projects)
    ├── decisions-adr.md                  # Optional project-wide Architecture Decision Records (ADR-001, ...)
    ├── reports/                          # Dated audits, benchmarks, spikes & research (YYYY-MM-DD-<topic>.md)
+   ├── releases/                         # Dated production release bundles (YYYY-MM-DD-<slug>/), never consuming NNN plan numbers
    ├── 001-<kebab-case-slug>/
    │   ├── plan.md
    │   ├── implementation-notes.md
@@ -92,9 +93,10 @@ Every `.plans/NNN-<slug>/` folder MUST contain these three files (see [reference
 - Store standalone investigations, disk/performance benchmarks, security audits, or dependency evaluations under `.plans/reports/YYYY-MM-DD-<topic>.md`.
 - Link relevant reports from `MASTER-PLAN.md` or a sub-plan's **Verified Baseline** section instead of bloating `plan.md` with raw tables or command dumps.
 
-### Release Tracker (`.plans/RELEASE-TRACKER.md`)
+### Release Tracker (`.plans/RELEASE-TRACKER.md`) & Release Bundles (`.plans/releases/`)
 - **Optional** top-level ledger for multi-environment repositories (e.g. `develop` → `staging` → `production`) or multi-component releases (e.g. backend + mobile). Skip it for single-environment libraries or simple CLIs.
 - **Separation of concerns:** `MASTER-PLAN.md` tracks *delivery progress* (`Draft` → `Completed`); `RELEASE-TRACKER.md` tracks *environment rollout state* (`Live`, `Pending`, `Blocked`, `N/A`), active branch/commit pointers, issue/PR links, DB/SQL migrations, config/infrastructure prerequisites, promotion queues, post-deploy verification evidence, and rollback references.
+- **Dated release bundles (`.plans/releases/YYYY-MM-DD-<slug>/`):** Do **not** allocate sequential `NNN` development plan numbers for production releases. Accumulate ready plans in `RELEASE-TRACKER.md`, and when release scope freezes, create a dated bundle under `.plans/releases/YYYY-MM-DD-<slug>/` (or `YYYY-MM-DD-vX.Y.Z/` for SemVer repos) containing the release checklist, SQL scripts, and issue/PBI handoff notes; record the PR/release number inside the bundle's metadata once created.
 - **When to update:** Update whenever a sub-plan is merged or promoted to an environment, a DB/config prerequisite is applied, a release build is verified live, or a rollback occurs. Never store real secrets or tokens.
 
 ### Architecture Decision Records (`decisions-adr.md`)
